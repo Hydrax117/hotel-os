@@ -70,7 +70,8 @@ export type SubmitApplicationPayload = {
   languages?: string[];
   images: ApplicationImage[];
   documents: ApplicationDocument[];
-  rooms: ApplicationRoom[];
+  /** Optional — rooms/resources are configured in the dashboard after approval */
+  rooms?: ApplicationRoom[];
 };
 
 // ── API Functions ─────────────────────────────────────────────────────────────

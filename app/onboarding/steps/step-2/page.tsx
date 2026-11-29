@@ -30,7 +30,7 @@ export default function Step2Page() {
       title="Your Property"
       description="Tell us about your hotel so guests can find and book it."
       step={2}
-      totalSteps={8}
+      totalSteps={6}
       onBack={handleBack}
       onNext={handleNext}
       isNextDisabled={isNextDisabled}

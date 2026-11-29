@@ -16,7 +16,6 @@ export default function Step7Page() {
     verification,
     propertyInfo,
     images,
-    rooms,
     submitted,
     submitting,
     submitError,
@@ -38,8 +37,8 @@ export default function Step7Page() {
   }, [submitted, router]);
 
   const handleBack = () => {
-    setStep(6);
-    router.push('/onboarding/steps/step-6');
+    setStep(5);
+    router.push('/onboarding/steps/step-5');
   };
 
   const hasMissingRequiredDocs = verification.some(doc => doc.required && doc.file === null);
@@ -101,8 +100,8 @@ export default function Step7Page() {
       <StepShell
         title="Review Your Application"
         description="Check your details before submitting. You can go back to edit any section."
-        step={7}
-        totalSteps={7}
+        step={6}
+        totalSteps={6}
         onBack={handleBack}
         onNext={submit}
         nextLabel={submitting ? (submitStep ?? 'Submitting…') : 'Submit application'}
@@ -226,21 +225,6 @@ export default function Step7Page() {
               })}
             </div>
           </div>
-          <SummarySection
-            title="Spaces & Room Types"
-            items={
-              rooms.length === 0
-                ? [{ label: 'Spaces', value: 'None added — configure in dashboard after approval' }]
-                : rooms.flatMap((room, i) => [
-                    { label: `Space ${i + 1} Name`, value: room.name },
-                    { label: 'Capacity', value: `${room.capacity} guests` },
-                    { label: 'Bed Type', value: room.bedType },
-                    { label: 'Bathroom', value: room.bathroomType },
-                    { label: 'Units', value: `${room.totalRooms}` },
-                    { label: 'Price/Night', value: `₦${room.pricePerNight.toLocaleString()}` },
-                  ])
-            }
-          />
         </div>
       </StepShell>
     </>

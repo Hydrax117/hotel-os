@@ -55,7 +55,7 @@ export default function Step3Page() {
       title="Business Verification"
       description="Upload the required documents to verify your property and business."
       step={3}
-      totalSteps={8}
+      totalSteps={6}
       onBack={handleBack}
       onNext={handleNext}
       isNextDisabled={isNextDisabled}

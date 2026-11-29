@@ -49,16 +49,6 @@ export type ImageSlot = {
   preview: string | null;
 };
 
-export type RoomType = {
-  id: string;
-  name: string;
-  capacity: number;
-  bedType: string;
-  bathroomType: string;
-  totalRooms: number;
-  pricePerNight: number;
-};
-
 export type OnboardingState = {
   currentStep: number;
   account: AccountData;
@@ -66,7 +56,6 @@ export type OnboardingState = {
   verification: VerificationDocument[];
   propertyInfo: PropertyInfoData;
   images: ImageSlot[];
-  rooms: RoomType[];
   submitted: boolean;
   submitting: boolean;
   submitError: string | null;
@@ -80,9 +69,6 @@ export type OnboardingContextValue = OnboardingState & {
   updateVerification: (id: string, file: File | null) => void;
   updatePropertyInfo: (data: Partial<PropertyInfoData>) => void;
   updateImageSlot: (id: string, file: File, preview: string) => void;
-  addRoom: () => void;
-  updateRoom: (id: string, data: Partial<RoomType>) => void;
-  removeRoom: (id: string) => void;
   submit: () => Promise<void>;
 };
 
@@ -120,7 +106,6 @@ const defaultState: OnboardingState = {
     cancellationPolicy: '', houseRules: '', languages: [],
   },
   images: DEFAULT_IMAGE_SLOTS,
-  rooms: [],
   submitted: false,
   submitting: false,
   submitError: null,
@@ -164,32 +149,6 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
       ),
     }));
 
-  const addRoom = () =>
-    setState(s => ({
-      ...s,
-      rooms: [
-        ...s.rooms,
-        {
-          id: crypto.randomUUID(),
-          name: '',
-          capacity: 1,
-          bedType: '',
-          bathroomType: '',
-          totalRooms: 1,
-          pricePerNight: 0,
-        },
-      ],
-    }));
-
-  const updateRoom = (id: string, data: Partial<RoomType>) =>
-    setState(s => ({
-      ...s,
-      rooms: s.rooms.map(room => room.id === id ? { ...room, ...data } : room),
-    }));
-
-  const removeRoom = (id: string) =>
-    setState(s => ({ ...s, rooms: s.rooms.filter(room => room.id !== id) }));
-
   // Pre-populate account data from the authenticated user so step 1 is no
   // longer needed (registration happens on the signup page before onboarding).
   const { user } = useAuth();
@@ -224,18 +183,7 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
     if (missingDocs.length > 0)
       errors.push(`Missing required documents: ${missingDocs.map(d => d.label).join(', ')} (Step 3).`);
 
-    // Spaces are optional at application time — owners configure them from the
-    // dashboard after approval. Only validate partially-filled entries.
-    snap.rooms.forEach((room, i) => {
-      if (room.name.trim() || room.pricePerNight > 0 || room.totalRooms > 1) {
-        if (!room.name.trim())
-          errors.push(`Space ${i + 1}: name is required (Step 6).`);
-        if (room.pricePerNight <= 0)
-          errors.push(`Space ${i + 1}: price must be greater than 0 (Step 6).`);
-        if (room.totalRooms <= 0)
-          errors.push(`Space ${i + 1}: number of units must be greater than 0 (Step 6).`);
-      }
-    });
+    // No room validation — owners set up resources from the dashboard after approval.
 
     if (errors.length > 0) {
       setState(s => ({ ...s, submitError: errors.join('\n') }));
@@ -294,14 +242,6 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
         languages: snap.propertyInfo.languages,
         images: uploadedImages,
         documents: uploadedDocuments,
-        rooms: snap.rooms.map(room => ({
-          name: room.name,
-          bedType: room.bedType,
-          capacity: room.capacity,
-          pricePerNight: room.pricePerNight,
-          totalRooms: room.totalRooms,
-          bathroomType: room.bathroomType || undefined,
-        })),
       });
 
       setState(s => ({
@@ -332,9 +272,6 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
     updateVerification,
     updatePropertyInfo,
     updateImageSlot,
-    addRoom,
-    updateRoom,
-    removeRoom,
     submit,
   };
 

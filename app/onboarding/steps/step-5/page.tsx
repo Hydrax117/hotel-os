@@ -21,8 +21,8 @@ export default function Step5Page() {
   };
 
   const handleNext = () => {
-    setStep(6);
-    router.push('/onboarding/steps/step-6');
+    setStep(7);
+    router.push('/onboarding/steps/step-7');
   };
 
   const handleFileChange = async (id: string, file: File) => {
@@ -51,7 +51,7 @@ export default function Step5Page() {
       title="Property Images"
       description="Upload photos that showcase your hotel. High-quality images attract more guests."
       step={5}
-      totalSteps={8}
+      totalSteps={6}
       onBack={handleBack}
       onNext={handleNext}
       isNextDisabled={isUploading}

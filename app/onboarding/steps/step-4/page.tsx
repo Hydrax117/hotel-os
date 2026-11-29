@@ -31,7 +31,7 @@ export default function Step4Page() {
       title="Property Information"
       description="Help guests understand what your hotel offers."
       step={4}
-      totalSteps={8}
+      totalSteps={6}
       onBack={handleBack}
       onNext={handleNext}
       isNextDisabled={isNextDisabled}
