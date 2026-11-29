@@ -7,7 +7,6 @@ const STEPS = [
   { number: 3, label: 'Verification' },
   { number: 4, label: 'Property Info' },
   { number: 5, label: 'Images' },
-  { number: 6, label: 'Rooms' },
   { number: 7, label: 'Review' },
 ];
 
