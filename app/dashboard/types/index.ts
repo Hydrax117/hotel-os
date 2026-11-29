@@ -60,8 +60,7 @@ export type InventoryDay = {
 };
 
 export type RoomInventory = {
-  roomTypeId: string;
-  roomTypeName?: string;
+  resourceId: string;
   resourceName?: string;
   days: InventoryDay[];
 };

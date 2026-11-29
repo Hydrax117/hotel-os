@@ -60,14 +60,14 @@ function WalkInModal({ hotelId, resources, onClose, onCreated }: WalkInModalProp
     if (!firstName.trim() || !lastName.trim() || !email.trim() || !phone.trim()) {
       setError('Please fill in all required guest fields.'); return;
     }
-    if (!resourceId) { setError('Please select a room type.'); return; }
+    if (!resourceId) { setError('Please select a resource.'); return; }
     if (!paymentMethod) { setError('Please select a payment method.'); return; }
     setError(''); setSubmitting(true);
     try {
       const raw = await apiClient.post<{
         id: string; reference?: string; status: string;
         guestFirstName: string; guestLastName: string; guestEmail: string;
-        resource?: { name?: string }; roomType?: { name?: string };
+        resource?: { name?: string };
         checkIn: string; checkOut: string;
         nights: number; guests: number; totalNgn: number; createdAt: string;
       }>(`/api/v1/bookings/hotel/${hotelId}/walk-in`, {
@@ -85,13 +85,12 @@ function WalkInModal({ hotelId, resources, onClose, onCreated }: WalkInModalProp
         (new Date(raw.checkOut).getTime() - new Date(raw.checkIn).getTime()) / 86_400_000
       );
 
-      const resourceName = raw.resource?.name ?? raw.roomType?.name ?? 'Resource';
+      const resourceName = raw.resource?.name ?? 'Resource';
       onCreated({
         id:           raw.id,
         guestName:    `${raw.guestFirstName} ${raw.guestLastName}`,
         guestEmail:   raw.guestEmail,
         resourceName,
-        roomTypeName: resourceName,
         roomNumber:   '—',
         checkIn:      raw.checkIn.slice(0, 10),
         checkOut:     raw.checkOut.slice(0, 10),
@@ -321,7 +320,7 @@ export default function CheckInPage() {
                   <div className="flex flex-col gap-1">
                     <p className="font-semibold">{r.guestName}</p>
                     <p className="text-xs" style={{ color: 'var(--db-secondary)' }}>Booking: {r.id}</p>
-                    <p className="text-xs" style={{ color: 'var(--db-secondary)' }}>{r.roomTypeName} · Room {r.roomNumber}</p>
+                    <p className="text-xs" style={{ color: 'var(--db-secondary)' }}>{r.resourceName} · Room {r.roomNumber}</p>
                     <p className="text-xs" style={{ color: 'var(--db-secondary)' }}>{formatDate(r.checkIn)} → {formatDate(r.checkOut)}</p>
                   </div>
                   <div className="flex flex-col items-end gap-2">

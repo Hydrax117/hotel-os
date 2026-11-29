@@ -76,7 +76,7 @@ export default function CheckOutPage() {
               {checkedIn.map((r, idx) => (
                 <tr key={r.id} className="border-b last:border-0" style={{ borderColor: 'var(--db-border)', background: idx % 2 === 0 ? 'var(--db-surface)' : 'var(--db-bg)' }}>
                   <td className="px-5 py-3 font-medium">{r.guestName}</td>
-                  <td className="px-5 py-3" style={{ color: 'var(--db-secondary)' }}>{r.roomTypeName} · {r.roomNumber}</td>
+                  <td className="px-5 py-3" style={{ color: 'var(--db-secondary)' }}>{r.resourceName} · {r.roomNumber}</td>
                   <td className="px-5 py-3" style={{ color: 'var(--db-secondary)' }}>{formatDate(r.checkIn)}</td>
                   <td className="px-5 py-3" style={{ color: 'var(--db-secondary)' }}>{formatDate(r.checkOut)}</td>
                   <td className="px-5 py-3"><StatusBadge status={r.status} /></td>

@@ -7,8 +7,8 @@ import { useAuth } from '../../lib/auth-context';
 import { StatCard } from '../components/StatCard';
 import { StatusBadge } from '../components/StatusBadge';
 import {
-  getMyHotel, getDashboardStats, getDashboardReservations, getDashboardRoomTypes,
-  type DashboardHotel, type DashboardStats, type DashboardReservation, type DashboardRoomType,
+  getMyHotel, getDashboardStats, getDashboardReservations, getDashboardResources,
+  type DashboardHotel, type DashboardStats, type DashboardReservation, type DashboardResource,
 } from '../../lib/api/dashboard';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -35,7 +35,7 @@ export default function OverviewPage() {
   const [hotel, setHotel]           = useState<DashboardHotel | null>(null);
   const [stats, setStats]           = useState<DashboardStats | null>(null);
   const [reservations, setRes]      = useState<DashboardReservation[]>([]);
-  const [roomTypes, setRoomTypes]   = useState<DashboardRoomType[]>([]);
+  const [resources, setResources]   = useState<DashboardResource[]>([]);
   const [isLoading, setIsLoading]   = useState(true);
   const [error, setError]           = useState<string | null>(null);
 
@@ -54,15 +54,15 @@ export default function OverviewPage() {
         if (cancelled) return;
         if (!hotelData) { setError('No hotel found for your account.'); setIsLoading(false); return; }
         setHotel(hotelData);
-        const [s, r, rt] = await Promise.allSettled([
+        const [s, r, res] = await Promise.allSettled([
           getDashboardStats(hotelData.id),
           getDashboardReservations(hotelData.id),
-          getDashboardRoomTypes(hotelData.id),
+          getDashboardResources(hotelData.id),
         ]);
         if (cancelled) return;
-        if (s.status === 'fulfilled')  setStats(s.value);
-        if (r.status === 'fulfilled')  setRes(r.value);
-        if (rt.status === 'fulfilled') setRoomTypes(rt.value);
+        if (s.status === 'fulfilled')   setStats(s.value);
+        if (r.status === 'fulfilled')   setRes(r.value);
+        if (res.status === 'fulfilled') setResources(res.value);
       } catch {
         if (!cancelled) setError('Failed to load dashboard data. Please try again.');
       } finally {
@@ -112,11 +112,17 @@ export default function OverviewPage() {
     .sort((a, b) => a.checkIn.localeCompare(b.checkIn))
     .slice(0, 6);
 
-  function availColor(rt: DashboardRoomType) {
-    const ratio = rt.totalRooms > 0 ? rt.availableRooms / rt.totalRooms : 0;
-    if (ratio > 0.5) return { bg: 'var(--color-success-bg)', text: 'var(--color-success-text)', label: 'Available' };
-    if (ratio >= 0.2) return { bg: 'var(--color-warning-bg)', text: 'var(--color-warning-text)', label: 'Limited' };
-    return { bg: 'var(--color-danger-bg)', text: 'var(--color-danger-text)', label: 'Low' };
+  function resourceStatusColor(res: DashboardResource) {
+    if (res.lifecycleStatus === 'ARCHIVED')
+      return { bg: 'var(--color-muted)', text: 'var(--color-text-secondary)', label: 'Archived' };
+    if (!res.isBookable || res.lifecycleStatus !== 'ACTIVE')
+      return { bg: 'var(--color-muted)', text: 'var(--color-text-secondary)', label: 'Inactive' };
+    switch (res.operationalStatus) {
+      case 'READY':    return { bg: 'var(--color-success-bg)', text: 'var(--color-success-text)', label: 'Ready' };
+      case 'DIRTY':   return { bg: 'var(--color-warning-bg)', text: 'var(--color-warning-text)', label: 'Dirty' };
+      case 'OCCUPIED':return { bg: 'var(--color-warning-bg)', text: 'var(--color-warning-text)', label: 'Occupied' };
+      default:        return { bg: 'var(--color-danger-bg)', text: 'var(--color-danger-text)', label: res.operationalStatus };
+    }
   }
 
   return (
@@ -202,7 +208,7 @@ export default function OverviewPage() {
                     style={{ borderColor: 'var(--color-border)' }}
                   >
                     <td className="px-4 py-3 font-medium" style={{ color: 'var(--color-text-primary)' }}>{r.guestName}</td>
-                    <td className="px-4 py-3" style={{ color: 'var(--color-text-secondary)' }}>{r.roomTypeName}</td>
+                    <td className="px-4 py-3" style={{ color: 'var(--color-text-secondary)' }}>{r.resourceName}</td>
                     <td className="px-4 py-3 whitespace-nowrap" style={{ color: 'var(--color-text-secondary)' }}>{fmtDate(r.checkIn)}</td>
                     <td className="px-4 py-3 whitespace-nowrap" style={{ color: 'var(--color-text-secondary)' }}>{fmtDate(r.checkOut)}</td>
                     <td className="px-4 py-3"><StatusBadge status={r.status} size="sm" /></td>
@@ -213,40 +219,35 @@ export default function OverviewPage() {
           </div>
         </div>
 
-        {/* Room availability cards */}
+        {/* Resource inventory cards */}
         <div className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>Room availability</h2>
-          {roomTypes.length === 0 ? (
+          <h2 className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>Inventory</h2>
+          {resources.length === 0 ? (
             <div className="flex flex-col items-center gap-2 rounded-2xl border py-8 text-center" style={{ background: 'var(--color-surface)', borderColor: 'var(--color-border)' }}>
-              <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>No room types yet</p>
-              <Link href="/dashboard/rooms" className="text-xs font-medium" style={{ color: 'var(--color-brand)' }}>Add rooms →</Link>
+              <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>No resources yet</p>
+              <Link href="/dashboard/resources" className="text-xs font-medium" style={{ color: 'var(--color-brand)' }}>Add resources →</Link>
             </div>
-          ) : roomTypes.map(rt => {
-            const c = availColor(rt);
-            const pct = rt.totalRooms > 0 ? Math.round((rt.availableRooms / rt.totalRooms) * 100) : 0;
+          ) : resources.slice(0, 6).map(res => {
+            const c = resourceStatusColor(res);
             return (
-              <div key={rt.id} className="rounded-2xl border p-4" style={{ background: 'var(--color-surface)', borderColor: 'var(--color-border)' }}>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>{rt.name}</span>
+              <div key={res.id} className="rounded-2xl border p-4" style={{ background: 'var(--color-surface)', borderColor: 'var(--color-border)' }}>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>{res.name}</span>
                   <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: c.bg, color: c.text }}>{c.label}</span>
-                </div>
-                {/* Progress bar */}
-                <div className="mb-2 h-1.5 w-full rounded-full overflow-hidden" style={{ background: 'var(--color-muted)' }}>
-                  <div className="h-full rounded-full" style={{ width: `${pct}%`, background: c.text }} />
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-                    {rt.availableRooms} / {rt.totalRooms} available
+                    {res.categoryName || 'Uncategorised'} · {res.code}
                   </span>
                   <span className="text-xs font-semibold" style={{ color: 'var(--color-brand)' }}>
-                    {fmtNgn(rt.pricePerNight)}/night
+                    {res.pricePerNight != null ? `${fmtNgn(res.pricePerNight)}/night` : '—'}
                   </span>
                 </div>
               </div>
             );
           })}
-          <Link href="/dashboard/rooms" className="text-center text-xs font-medium transition-opacity hover:opacity-70" style={{ color: 'var(--color-brand)' }}>
-            Manage rooms →
+          <Link href="/dashboard/resources" className="text-center text-xs font-medium transition-opacity hover:opacity-70" style={{ color: 'var(--color-brand)' }}>
+            Manage resources →
           </Link>
         </div>
       </div>

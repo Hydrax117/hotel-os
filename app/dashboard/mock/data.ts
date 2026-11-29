@@ -244,7 +244,7 @@ function generateInventoryDays(
 }
 
 export const MOCK_INVENTORY: RoomInventory[] = MOCK_ROOM_TYPES.map(rt => ({
-  roomTypeId: rt.id,
+  resourceId: rt.id,
   resourceName: rt.name,
   days: generateInventoryDays(rt.totalRooms, '2024-10-01'),
 }));

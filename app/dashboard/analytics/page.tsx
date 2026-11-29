@@ -7,10 +7,8 @@ import { StatCard } from '../components/StatCard';
 import {
   getMyHotel,
   getDashboardReservations,
-  getDashboardRoomTypes,
   getDashboardStats,
   type DashboardReservation,
-  type DashboardRoomType,
   type DashboardStats,
 } from '../../lib/api/dashboard';
 
@@ -140,30 +138,17 @@ function CurrentOccupancyDisplay({ percent }: { percent: number }) {
   );
 }
 
-// ── Bookings by Room Type ─────────────────────────────────────────────────────
+// ── Bookings by Resource ──────────────────────────────────────────────────────
 
-function BookingsByRoomType({
-  reservations,
-  roomTypes,
-}: {
-  reservations: DashboardReservation[];
-  roomTypes: DashboardRoomType[];
-}) {
-  const counts = roomTypes.map(rt => ({
-    name:  rt.name,
-    count: reservations.filter(r => r.roomTypeName === rt.name).length,
-  }));
-
-  // If no room types from API, group by reservation roomTypeName
-  const displayCounts =
-    counts.length > 0
-      ? counts
-      : Array.from(
-          reservations.reduce((acc, r) => {
-            acc.set(r.roomTypeName, (acc.get(r.roomTypeName) ?? 0) + 1);
-            return acc;
-          }, new Map<string, number>()),
-        ).map(([name, count]) => ({ name, count }));
+function BookingsByResource({ reservations }: { reservations: DashboardReservation[] }) {
+  const displayCounts = Array.from(
+    reservations.reduce((acc, r) => {
+      const key = r.resourceName || 'Unknown';
+      acc.set(key, (acc.get(key) ?? 0) + 1);
+      return acc;
+    }, new Map<string, number>()),
+  ).map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count);
 
   const maxCount = Math.max(...displayCounts.map(c => c.count), 1);
 
@@ -176,17 +161,17 @@ function BookingsByRoomType({
           const widthPct = Math.round((count / maxCount) * 100);
           return (
             <div key={name} className="flex items-center gap-3">
-              <span className="text-sm w-36 shrink-0" style={{ color: 'var(--db-primary)' }}>
+              <span className="text-sm w-36 shrink-0 truncate" style={{ color: 'var(--db-primary)' }}>
                 {name}
               </span>
               <div className="flex-1 rounded-full overflow-hidden" style={{ background: 'var(--db-muted)', height: '12px' }}>
                 <div
                   style={{
-                    width:        `${widthPct}%`,
-                    height:       '100%',
-                    background:   'var(--db-accent)',
+                    width: `${widthPct}%`,
+                    height: '100%',
+                    background: 'var(--db-accent)',
                     borderRadius: '9999px',
-                    transition:   'width 0.3s ease',
+                    transition: 'width 0.3s ease',
                   }}
                 />
               </div>
@@ -208,7 +193,6 @@ export default function AnalyticsPage() {
   const router = useRouter();
 
   const [reservations, setReservations] = useState<DashboardReservation[]>([]);
-  const [roomTypes,    setRoomTypes]    = useState<DashboardRoomType[]>([]);
   const [stats,        setStats]        = useState<DashboardStats>({
     occupancyPercent: 0,
     todayRevenueNgn:  0,
@@ -243,14 +227,12 @@ export default function AnalyticsPage() {
           setIsLoading(false);
           return;
         }
-        const [res, rooms, s] = await Promise.all([
+        const [res, s] = await Promise.all([
           getDashboardReservations(hotel.id),
-          getDashboardRoomTypes(hotel.id),
           getDashboardStats(hotel.id),
         ]);
         if (!cancelled) {
           setReservations(res);
-          setRoomTypes(rooms);
           setStats(s);
 
           // Compute revenue by day here so `new Date()` isn't in a useMemo
@@ -382,15 +364,14 @@ export default function AnalyticsPage() {
         <CurrentOccupancyDisplay percent={Math.round(occupancy)} />
       </section>
 
-      {/* Bookings by room type */}
       <section
         className="rounded-xl border p-5"
         style={{ background: 'var(--db-surface)', borderColor: 'var(--db-border)' }}
       >
         <h2 className="text-base font-semibold mb-4" style={{ color: 'var(--db-primary)' }}>
-          Bookings by Room Type
+          Bookings by resource
         </h2>
-        <BookingsByRoomType reservations={reservations} roomTypes={roomTypes} />
+        <BookingsByResource reservations={reservations} />
       </section>
     </div>
   );

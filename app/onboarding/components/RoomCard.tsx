@@ -19,14 +19,14 @@ export function RoomCard({ room, onUpdate, onRemove, index, showErrors = false }
   const touch = (field: string) => setTouched(prev => ({ ...prev, [field]: true }));
   const shouldShow = (field: string) => showErrors || touched[field];
 
-  const nameError = shouldShow('name') && !room.name.trim() ? 'Room name is required.' : undefined;
+  const nameError = shouldShow('name') && !room.name.trim() ? 'Space name is required.' : undefined;
   const totalRoomsError = shouldShow('totalRooms') && room.totalRooms <= 0 ? 'Must be at least 1.' : undefined;
   const priceError = shouldShow('pricePerNight') && room.pricePerNight <= 0 ? 'Price must be greater than 0.' : undefined;
 
   return (
     <div className="rounded-xl border border-[var(--ob-border)] bg-[var(--ob-surface)] p-5 shadow-sm">
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[var(--ob-primary)]">Room Type {index + 1}</h3>
+        <h3 className="text-sm font-semibold text-[var(--ob-primary)]">Space {index + 1}</h3>
         <button
           type="button"
           onClick={onRemove}
@@ -37,8 +37,8 @@ export function RoomCard({ room, onUpdate, onRemove, index, showErrors = false }
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <FormField
-          label="Room Name"
-          placeholder="e.g. Deluxe Double"
+          label="Space Name"
+          placeholder="e.g. Deluxe Double, Conference Hall"
           value={room.name}
           onChange={e => onUpdate({ name: e.currentTarget.value })}
           onBlur={() => touch('name')}
@@ -66,7 +66,7 @@ export function RoomCard({ room, onUpdate, onRemove, index, showErrors = false }
           onChange={e => onUpdate({ bathroomType: e.currentTarget.value })}
         />
         <FormField
-          label="Total Rooms"
+          label="Number of Units"
           type="number"
           min={1}
           value={room.totalRooms}

@@ -33,8 +33,6 @@ export type DashboardReservation = {
   guestName: string;
   guestEmail: string;
   resourceName: string;
-  /** @deprecated use resourceName */
-  roomTypeName: string;
   roomNumber: string;
   checkIn: string;
   checkOut: string;
@@ -42,17 +40,6 @@ export type DashboardReservation = {
   amountNgn: number;
   status: BookingStatus;
   createdAt: string;
-};
-
-export type DashboardRoomType = {
-  id: string;
-  name: string;
-  totalRooms: number;
-  availableRooms: number;
-  pricePerNight: number;
-  bedType: string;
-  capacity: number;
-  imageUrl?: string;
 };
 
 export type DashboardResource = {
@@ -116,8 +103,6 @@ type ApiBooking = {
   guestEmail?: string;
   user?: { firstName?: string; lastName?: string; email?: string };
   resource?: { name?: string };
-  roomType?: { name?: string };
-  room?: { name?: string; number?: string };
   roomNumber?: string;
   checkIn: string;
   checkOut: string;
@@ -126,20 +111,6 @@ type ApiBooking = {
   totalAmount?: number;
   status: string;
   createdAt: string;
-};
-
-type ApiRoomType = {
-  id: string;
-  name: string;
-  totalRooms?: number;
-  quantity?: number;
-  availableRooms?: number;
-  available?: number;
-  pricePerNight: number;
-  bedType: string;
-  capacity?: number;
-  maxGuests?: number;
-  imageUrl?: string;
 };
 
 // ── Exported Functions ─────────────────────────────────────────────────────────
@@ -193,8 +164,8 @@ export async function getDashboardReservations(hotelId: string): Promise<Dashboa
     const guestName = (firstName + ' ' + lastName).trim() || 'Unknown Guest';
     const guestEmail = booking.guestEmail ?? booking.user?.email ?? '';
 
-    // Resource name: prefer new resource field, fall back to legacy roomType
-    const resourceName = booking.resource?.name ?? booking.roomType?.name ?? booking.room?.name ?? 'Room';
+    // Resource name
+    const resourceName = booking.resource?.name ?? 'Room';
 
     // Total: backend stores as totalNgn
     const amountNgn = Number(booking.totalNgn ?? booking.totalAmount ?? 0);
@@ -204,8 +175,7 @@ export async function getDashboardReservations(hotelId: string): Promise<Dashboa
       guestName,
       guestEmail,
       resourceName,
-      roomTypeName: resourceName,
-      roomNumber:  booking.roomNumber ?? booking.room?.number ?? '–',
+      roomNumber:  booking.roomNumber ?? '–',
       checkIn:     booking.checkIn.slice(0, 10),
       checkOut:    booking.checkOut.slice(0, 10),
       nights:      isNaN(nights) ? 0 : nights,
@@ -214,30 +184,6 @@ export async function getDashboardReservations(hotelId: string): Promise<Dashboa
       createdAt:   booking.createdAt,
     };
   });
-}
-
-/**
- * Returns all room types for a given hotel.
- * GET /api/v1/hotels/:hotelId/room-types
- * Handles both plain-array and { rooms: [...] } response shapes.
- */
-export async function getDashboardRoomTypes(hotelId: string): Promise<DashboardRoomType[]> {
-  const raw = await apiClient.get<ApiRoomType[] | { rooms: ApiRoomType[] }>(
-    `/api/v1/hotels/${hotelId}/room-types`,
-  );
-
-  const rooms: ApiRoomType[] = Array.isArray(raw) ? raw : raw.rooms;
-
-  return rooms.map((room) => ({
-    id:             room.id,
-    name:           room.name,
-    totalRooms:     room.totalRooms     ?? room.quantity   ?? 0,
-    availableRooms: room.availableRooms ?? room.available  ?? 0,
-    pricePerNight:  room.pricePerNight,
-    bedType:        room.bedType,
-    capacity:       room.capacity       ?? room.maxGuests  ?? 0,
-    imageUrl:       room.imageUrl,
-  }));
 }
 
 /**
@@ -412,38 +358,6 @@ export async function updateStaffStatus(
  */
 export async function removeStaffMember(_hotelId: string, _staffId: string): Promise<void> {
   throw new Error('Staff management is not yet available.');
-}
-
-/**
- * Updates a room type's price (and optionally other fields).
- * PATCH /api/v1/hotels/:hotelId/room-types/:roomTypeId
- */
-export async function updateRoomTypePricing(
-  hotelId: string,
-  roomTypeId: string,
-  payload: { pricePerNight?: number; name?: string; totalRooms?: number },
-): Promise<DashboardRoomType> {
-  type ApiRoomTypeRaw = {
-    id: string; name: string; totalRooms?: number; quantity?: number;
-    availableRooms?: number; available?: number; pricePerNight: number;
-    bedType: string; capacity?: number; maxGuests?: number; imageUrl?: string;
-  };
-  const raw = await apiClient.patch<ApiRoomTypeRaw>(
-    `/api/v1/hotels/${hotelId}/room-types/${roomTypeId}`,
-    payload,
-  );
-  return {
-    id: raw.id,
-    name: raw.name,
-    totalRooms: raw.totalRooms ?? raw.quantity ?? 0,
-    availableRooms: raw.availableRooms ?? raw.available ?? 0,
-    pricePerNight: typeof raw.pricePerNight === 'number'
-      ? raw.pricePerNight
-      : Number(raw.pricePerNight),
-    bedType: raw.bedType,
-    capacity: raw.capacity ?? raw.maxGuests ?? 0,
-    imageUrl: raw.imageUrl,
-  };
 }
 
 /**

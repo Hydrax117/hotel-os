@@ -26,7 +26,7 @@ type RawBooking = {
   totalNgn?: number;
   subtotalNgn?: number;
   serviceFeeNgn?: number;
-  roomType?: { id?: string; name?: string; bedType?: string };
+  resource?: { id?: string; name?: string; bookingUnit?: string };
   hotel?: { id?: string; name?: string };
   createdAt: string;
   confirmedAt?: string;
@@ -187,7 +187,7 @@ export default function ReservationDetail({ id }: { id: string }) {
               { label: 'Guest Name',  value: guestName },
               { label: 'Email',       value: booking.guestEmail ?? '—' },
               { label: 'Phone',       value: booking.guestPhone ?? '—' },
-              { label: 'Room Type',   value: booking.roomType?.name ?? '—' },
+              { label: 'Resource',    value: booking.resource?.name ?? '—' },
               { label: 'Guests',      value: String(booking.guests ?? 1) },
               { label: 'Check-in',    value: fmtDate(booking.checkIn) },
               { label: 'Check-out',   value: fmtDate(booking.checkOut) },

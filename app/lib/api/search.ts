@@ -144,8 +144,8 @@ export async function fetchCityCounts(): Promise<CityCount[]> {
 // ── Hotel detail types ────────────────────────────────────────────────────────
 
 export type RoomAvailability = {
-  roomTypeId: string;
-  id?: string;
+  /** Resource ID — all bookable inventory is resource-based. */
+  resourceId: string;
   name: string;
   bedType: string;
   capacity: number;
@@ -160,7 +160,7 @@ export type RoomAvailability = {
   images?: { url: string; isPrimary: boolean; caption: string | null }[];
   /** e.g. NIGHT, HOUR, DAY — used to format the price label */
   bookingUnit?: string;
-  /** True when this row comes from the new Resource model (not a RoomType) */
+  /** True when this row comes from the new Resource model */
   isResource?: boolean;
   description?: string | null;
 };

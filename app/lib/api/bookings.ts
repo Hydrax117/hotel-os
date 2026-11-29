@@ -30,8 +30,6 @@ export type BookingResponse = {
   reference?: string;
   hotelId: string;
   resourceId?: string;
-  /** Legacy — present on old bookings */
-  roomTypeId?: string;
   checkIn: string;
   checkOut: string;
   guests: number;
@@ -62,15 +60,6 @@ export type BookingResponse = {
     attributes?: Record<string, unknown> | null;
     images?: { url: string; isPrimary: boolean; caption: string | null }[];
     category?: { name: string; resourceType?: { name: string } };
-  };
-  /** Legacy room type — old bookings only */
-  roomType?: {
-    id: string;
-    name: string;
-    bedType?: string;
-    capacity?: number;
-    sizeSqm?: number;
-    pricePerNight: number;
   };
   payment?: {
     id: string;

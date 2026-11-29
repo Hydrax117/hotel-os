@@ -264,7 +264,7 @@ export default function ReservationsPage() {
                         {r.id}
                       </td>
                       <td className="px-4 py-3 font-medium">{r.guestName}</td>
-                      <td className="px-4 py-3" style={{ color: 'var(--db-secondary)' }}>{r.roomTypeName}</td>
+                      <td className="px-4 py-3" style={{ color: 'var(--db-secondary)' }}>{r.resourceName}</td>
                       <td className="px-4 py-3 whitespace-nowrap" style={{ color: 'var(--db-secondary)' }}>{r.checkIn}</td>
                       <td className="px-4 py-3 whitespace-nowrap" style={{ color: 'var(--db-secondary)' }}>{r.checkOut}</td>
                       <td className="px-4 py-3 text-center">{r.nights}</td>

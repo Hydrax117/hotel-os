@@ -224,17 +224,17 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
     if (missingDocs.length > 0)
       errors.push(`Missing required documents: ${missingDocs.map(d => d.label).join(', ')} (Step 3).`);
 
-    if (snap.rooms.length === 0)
-      errors.push('Add at least one room type (Step 6).');
+    // Spaces are optional at application time — owners configure them from the
+    // dashboard after approval. Only validate partially-filled entries.
     snap.rooms.forEach((room, i) => {
-      if (!room.name.trim())
-        errors.push(`Room ${i + 1}: name is required (Step 6).`);
-      if (!room.bedType.trim())
-        errors.push(`Room ${i + 1}: bed type is required (Step 6).`);
-      if (room.pricePerNight <= 0)
-        errors.push(`Room ${i + 1}: price per night must be greater than 0 (Step 6).`);
-      if (room.totalRooms <= 0)
-        errors.push(`Room ${i + 1}: total rooms must be greater than 0 (Step 6).`);
+      if (room.name.trim() || room.pricePerNight > 0 || room.totalRooms > 1) {
+        if (!room.name.trim())
+          errors.push(`Space ${i + 1}: name is required (Step 6).`);
+        if (room.pricePerNight <= 0)
+          errors.push(`Space ${i + 1}: price must be greater than 0 (Step 6).`);
+        if (room.totalRooms <= 0)
+          errors.push(`Space ${i + 1}: number of units must be greater than 0 (Step 6).`);
+      }
     });
 
     if (errors.length > 0) {

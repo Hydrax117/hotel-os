@@ -354,7 +354,7 @@ export default async function HotelDetailPage({
                 <div className="flex flex-col gap-4">
                   {rooms.map(room => (
                     <RoomCard
-                      key={room.roomTypeId ?? room.id}
+                      key={room.resourceId}
                       room={room}
                       hotelId={id}
                       checkIn={checkIn || undefined}

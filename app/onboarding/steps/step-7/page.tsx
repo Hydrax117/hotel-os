@@ -227,16 +227,16 @@ export default function Step7Page() {
             </div>
           </div>
           <SummarySection
-            title="Room Types"
+            title="Spaces & Room Types"
             items={
               rooms.length === 0
-                ? [{ label: 'Rooms', value: 'None added' }]
+                ? [{ label: 'Spaces', value: 'None added — configure in dashboard after approval' }]
                 : rooms.flatMap((room, i) => [
-                    { label: `Room ${i + 1} Name`, value: room.name },
+                    { label: `Space ${i + 1} Name`, value: room.name },
                     { label: 'Capacity', value: `${room.capacity} guests` },
                     { label: 'Bed Type', value: room.bedType },
                     { label: 'Bathroom', value: room.bathroomType },
-                    { label: 'Total Rooms', value: `${room.totalRooms}` },
+                    { label: 'Units', value: `${room.totalRooms}` },
                     { label: 'Price/Night', value: `₦${room.pricePerNight.toLocaleString()}` },
                   ])
             }

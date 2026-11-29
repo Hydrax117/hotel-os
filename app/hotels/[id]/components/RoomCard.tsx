@@ -61,7 +61,7 @@ export function RoomCard({
     ? 'var(--primitive-warning-bg)'
     : 'var(--color-muted)';
 
-  const resourceId = room.roomTypeId ?? room.id;
+  const resourceId = room.resourceId;
   const primaryImage = room.images?.find(img => img.isPrimary) ?? room.images?.[0] ?? null;
   const hasPrice = room.pricePerNight > 0;
   const unitLabel = BOOKING_UNIT_LABELS[room.bookingUnit ?? 'NIGHT'] ?? 'night';

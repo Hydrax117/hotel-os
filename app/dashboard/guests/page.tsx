@@ -291,7 +291,7 @@ export default function GuestsPage() {
                                   {b.id}
                                 </td>
                                 <td className="py-2 pr-4" style={{ color: 'var(--db-primary)' }}>
-                                  {b.roomTypeName} #{b.roomNumber}
+                                  {b.resourceName} #{b.roomNumber}
                                 </td>
                                 <td className="py-2 pr-4" style={{ color: 'var(--db-secondary)' }}>
                                   {b.checkIn} → {b.checkOut}
