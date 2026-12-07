@@ -1,3 +1,7 @@
+/* Cormorant Garamond — must be imported before Tailwind, whose expansion
+   would otherwise place rules before this import (invalid CSS). */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap');
+
 @import "tailwindcss";
 
 /*
@@ -7,7 +11,6 @@
   Degrades gracefully to Georgia if unavailable.
   Weights: 300 (light italic), 400 (regular + italic), 500 (medium), 600 (semi-bold).
 */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap');
 
 /* ============================================================
    HOTEL OS — UNIFIED DESIGN SYSTEM

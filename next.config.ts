@@ -19,7 +19,7 @@ const securityHeaders = [
       "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.paystack.co",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' blob: data: https://hotel-os-api-52qe.onrender.com https://*.supabase.co https://*.arenax.com.ng https://images.unsplash.com",
+      "img-src 'self' blob: data: https://hotel-os-api-52qe.onrender.com https://*.supabase.co https://*.arenax.com.ng https://images.unsplash.com https://plus.unsplash.com",
       "connect-src 'self' https://hotel-os-api-52qe.onrender.com https://*.supabase.co wss://*.supabase.co",
       "frame-src https://js.paystack.co https://checkout.paystack.com",
     ].join("; "),
@@ -88,6 +88,12 @@ const nextConfig: NextConfig = {
         // Unsplash CDN — used for destination card fallback images
         protocol: "https",
         hostname: "images.unsplash.com",
+        pathname: "/**",
+      },
+      {
+        // Unsplash premium CDN — premium_photo-* URLs resolve here
+        protocol: "https",
+        hostname: "plus.unsplash.com",
         pathname: "/**",
       },
     ],

@@ -1,0 +1,110 @@
+GOOGLE FORMS — HOTEL OPERATIONS DISCOVERY SURVEY
+===============================================
+How to use: create a Google Form, add each section below as a Section.
+Question type is marked after each question: [Short answer], [Paragraph],
+[Multiple choice], [Linear scale], [Checkboxes].
+
+Section 1: About your hotel
+---------------------------
+1. What type of property do you run? [Multiple choice]
+   - Budget hotel / guest house
+   - Mid-range hotel
+   - Serviced apartments
+   - Resort / lodge
+   - Other
+
+2. How many rooms do you have? [Short answer]
+
+3. What is your role? [Multiple choice]
+   - Owner
+   - Manager
+   - Front desk / reception
+   - Other
+
+Section 2: How you run the front desk today
+-------------------------------------------
+4. What do you use to manage bookings and room status today? [Multiple choice]
+   - Paper register / handwritten
+   - Spreadsheet (Excel, Google Sheets)
+   - Hotel software
+   - WhatsApp / phone notes
+   - Combination of the above
+
+5. If you use software, which one? [Short answer]
+
+6. What do you STILL do on paper even though you have a system? [Paragraph]
+
+7. How do you know which rooms are free right now? [Paragraph]
+
+8. When was the last time you had a double booking or gave out an occupied room? What happened? [Paragraph]
+
+Section 3: Daily pain points
+-----------------------------
+9. When the internet or power fails during a shift, what do you do? [Paragraph]
+
+10. How do you handle a guest who disputes a charge or asks for an old receipt? [Paragraph]
+
+11. How do you do end-of-day cash reconciliation? How long does it take? [Paragraph]
+
+12. Has money ever gone missing or failed to reconcile at end of day in the last year? [Multiple choice]
+    - Yes, more than once
+    - Yes, once
+    - No
+    - Prefer not to say
+
+13. What is the single most annoying part of running the front desk, for you personally? [Paragraph]
+
+Section 4: Bookings and channels
+--------------------------------
+14. Roughly what share of your guests come from each channel? [Checkboxes + estimate]
+    Walk-in: ___%   Phone/WhatsApp: ___%   Booking.com/OTA: ___%   Repeat guests: ___%
+
+15. Have you ever had a booking taken on WhatsApp or Instagram go wrong (no-show, date confusion)? [Multiple choice]
+    - Yes, often
+    - Yes, sometimes
+    - Rarely
+    - Never
+
+16. How do most guests pay? [Checkboxes]
+    - Cash
+    - Bank transfer
+    - Card / POS
+    - Online payment link
+
+17. What happens when a guest says they've sent a transfer but it hasn't landed? [Paragraph]
+
+18. Do you know how much you paid in OTA (Booking.com etc.) commission last month? [Multiple choice]
+    - Yes (amount: ___)
+    - No idea
+
+Section 5: Money and reporting
+------------------------------
+19. What numbers do you look at to know if the month went well? Where do they come from? [Paragraph]
+
+20. Does an owner or head office ask you for reports? How do you produce them? [Paragraph]
+
+21. What is the biggest cash leak in the hotel that you know about but can't fix? [Paragraph]
+
+Section 6: Tools and spending
+-----------------------------
+22. What do you pay for monthly besides salaries and utilities (software, security, subscriptions)? Roughly how much? [Paragraph]
+
+23. If a tool made your front desk noticeably faster, what would it be worth per month? [Linear scale, 0–50,000 Naira in steps, or Short answer]
+    Amount in Naira: ___
+
+24. Who would have to approve buying a new system for the hotel? [Multiple choice]
+    - Me (I own / I decide)
+    - The owner, not me
+    - Head office / group
+    - Multiple people
+
+Section 7: Closing
+------------------
+25. If you could fix ONE thing about how you run this place tomorrow, what would it be? [Paragraph]
+
+26. May we contact you to talk further? [Short answer: phone / email]
+
+----------------------------------------------------------------
+ANALYSIS RULE AFTER 8–10 RESPONSES:
+Any pain mentioned by 3 or more hotels goes into product v1.
+Everything else waits.
